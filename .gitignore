@@ -1,0 +1,7 @@
+#zavisnosti
+./device-simulator/node_modules
+./node-docker/node_modules
+
+#kljucevi i konfiguracija
+*.pem
+./device-simulator/configs/config-device.json

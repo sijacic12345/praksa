@@ -1,0 +1,53 @@
+services:
+
+  backend:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+      - "9229:9229"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/backend
+      - VERNEMQ_URL=mqtt://vernemq:1883
+      - MQTT_BACKEND_CLIENT_ID=backend_service
+      - MQTT_BACKEND_USERNAME=backend
+      - MQTT_BACKEND_PASSWORD=backend123
+    volumes:
+      - ./:/app
+    command: npm run start
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb:/data/db
+      - mongodb_config:/data/configdb
+
+  vernemq:
+    image: vernemq/vernemq:latest
+    ports:
+      - "1883:1883"
+    environment:
+      - DOCKER_VERNEMQ_ACCEPT_EULA=yes
+      - DOCKER_VERNEMQ_ALLOW_ANONYMOUS=off
+      - DOCKER_VERNEMQ_PLUGINS__VMQ_WEBHOOKS=on
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_REG__HOOK=auth_on_register
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_REG__ENDPOINT=http://backend:8000/api/webhooks/auth-on-register
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__ON_REG__HOOK=on_register
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__ON_REG__ENDPOINT=http://backend:8000/api/webhooks/on-register
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__CLIENT_OFF__HOOK=on_client_offline
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__CLIENT_OFF__ENDPOINT=http://backend:8000/api/webhooks/on-client-offline
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__CLIENT_GONE__HOOK=on_client_gone
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__CLIENT_GONE__ENDPOINT=http://backend:8000/api/webhooks/on-client-gone
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_PUB__HOOK=auth_on_publish
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_PUB__ENDPOINT=http://backend:8000/api/webhooks/auth-on-publish
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_SUB__HOOK=auth_on_subscribe
+      - DOCKER_VERNEMQ_VMQ_WEBHOOKS__AUTH_SUB__ENDPOINT=http://backend:8000/api/webhooks/auth-on-subscribe
+      - DOCKER_VERNEMQ_PLUGINS__VMQ_ACL=off
+    depends_on:
+      - backend
+
+volumes:
+  mongodb:
+  mongodb_config:

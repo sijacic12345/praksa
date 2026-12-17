@@ -1,0 +1,35 @@
+{
+    "devices":
+    [
+        {
+            "device_id":"uredjaj_1",
+            "device_secret":"secret_1",
+            "device_name":"temp_sensor_2",
+            "broker_url":"mqtt://localhost:1883",
+            "onboarding_token":"GCOG3401RB"
+        },
+        {
+            "device_id":"uredjaj_2",
+            "device_secret":"secret_2",
+            "device_name":"air_condition_2",
+            "broker_url":"mqtt://localhost:1883",
+            "onboarding_token":"DGO0F26WE6"
+        },
+        {
+            "device_id":"uredjaj_3",
+            "device_secret":"secret_3",
+            "device_name":"temp_sensor_1",
+            "broker_url":"mqtt://localhost:1883",
+            "onboarding_token":"SDC13WS7GE"
+        },
+        {
+            "device_id":"uredjaj_4",
+            "device_secret":"secret_4",
+            "device_name":"air_condition_1",
+            "broker_url":"mqtt://localhost:1883",
+            "onboarding_token":"9T33Y4MLB9"
+        }
+    ]
+    
+}
+        
